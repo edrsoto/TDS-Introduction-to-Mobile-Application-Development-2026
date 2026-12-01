@@ -3,13 +3,14 @@
 # dependencies
 node_modules/
 
-# Expo
+# Expo & EAS
 .expo/
+.expo-shared/
 dist/
 web-build/
 expo-env.d.ts
 
-# Native
+# Native & mobile builds
 .kotlin/
 *.orig.*
 *.jks
@@ -17,21 +18,41 @@ expo-env.d.ts
 *.p12
 *.key
 *.mobileprovision
+*.apk
+*.aab
+*.ipa
 
 # Metro
 .metro-health-check*
 
-# debug
+# debug & logs
 npm-debug.*
 yarn-debug.*
 yarn-error.*
+pnpm-debug.log*
+*.log
 
-# macOS
+# testing
+coverage/
+
+# macOS & Windows
 .DS_Store
+Thumbs.db
 *.pem
 
 # local env files
-.env*.local
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# IDEs & AI assistants
+.vscode/
+.idea/
+.claude/
+*.swp
+*.swo
+*~
 
 # typescript
 *.tsbuildinfo
