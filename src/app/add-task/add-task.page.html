@@ -1,0 +1,82 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Agregar Tarea</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <form [formGroup]="taskForm" (ngSubmit)="onSubmit()" novalidate>
+    <ion-card class="form-card">
+      <ion-card-header>
+        <ion-card-title>Nueva Tarea</ion-card-title>
+        <ion-card-subtitle>Ingresa el nombre, descripción y tipo de tarea.</ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <!-- Nombre / Título -->
+        <div class="field-group">
+          <ion-input
+            label="Nombre / Título"
+            label-placement="stacked"
+            fill="outline"
+            placeholder="Ej. Enviar reporte mensual"
+            formControlName="title"
+            [clearInput]="true"
+          ></ion-input>
+          @if (taskForm.controls.title.touched && taskForm.controls.title.invalid) {
+            <ion-text color="danger" class="error-text">
+              El nombre o título de la tarea es obligatorio.
+            </ion-text>
+          }
+        </div>
+
+        <!-- Descripción -->
+        <div class="field-group">
+          <ion-textarea
+            label="Descripción"
+            label-placement="stacked"
+            fill="outline"
+            placeholder="Describe los detalles de la tarea..."
+            formControlName="description"
+            [rows]="4"
+            [autoGrow]="true"
+          ></ion-textarea>
+          @if (taskForm.controls.description.touched && taskForm.controls.description.invalid) {
+            <ion-text color="danger" class="error-text">
+              La descripción de la tarea es obligatoria.
+            </ion-text>
+          }
+        </div>
+
+        <!-- Tipo -->
+        <div class="field-group">
+          <ion-label class="type-label">Tipo de tarea</ion-label>
+          <div class="type-grid">
+            @for (opt of typeOptions; track opt.value) {
+              <ion-button
+                type="button"
+                [fill]="taskForm.controls.type.value === opt.value ? 'solid' : 'outline'"
+                [color]="opt.color"
+                (click)="selectType(opt.value)"
+                class="type-btn"
+              >
+                <ion-icon [name]="opt.icon" slot="start"></ion-icon>
+                {{ opt.label }}
+              </ion-button>
+            }
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <div class="form-actions">
+      <ion-button type="submit" expand="block" color="primary">
+        <ion-icon name="save-outline" slot="start"></ion-icon>
+        Guardar Tarea
+      </ion-button>
+      <ion-button type="button" expand="block" fill="clear" color="medium" (click)="onCancel()">
+        Cancelar
+      </ion-button>
+    </div>
+  </form>
+</ion-content>

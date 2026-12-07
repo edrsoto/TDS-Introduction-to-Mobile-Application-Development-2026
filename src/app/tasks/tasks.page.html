@@ -1,0 +1,104 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Lista de Tareas</ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-segment [value]="statusFilter()" (ionChange)="onStatusChange($event)">
+      <ion-segment-button value="pending">
+        <ion-label>Pendientes ({{ taskService.pendingCount() }})</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="completed">
+        <ion-label>Completadas ({{ taskService.completedCount() }})</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Category Filter Chips -->
+  <div class="filter-chips ion-padding-horizontal ion-padding-top">
+    <ion-chip
+      [outline]="typeFilter() !== 'all'"
+      [color]="typeFilter() === 'all' ? 'primary' : 'medium'"
+      (click)="setTypeFilter('all')"
+    >
+      <ion-label>Todas</ion-label>
+    </ion-chip>
+    @for (opt of typeOptions; track opt.value) {
+      <ion-chip
+        [outline]="typeFilter() !== opt.value"
+        [color]="typeFilter() === opt.value ? opt.color : 'medium'"
+        (click)="setTypeFilter(opt.value)"
+      >
+        <ion-icon [name]="opt.icon"></ion-icon>
+        <ion-label>{{ opt.label }}</ion-label>
+      </ion-chip>
+    }
+  </div>
+
+  @if (filteredTasks().length > 0) {
+    <ion-list lines="full" class="task-list">
+      @for (task of filteredTasks(); track task.id) {
+        <ion-item button [routerLink]="['/task', task.id]" detail="false" class="task-item">
+          <ion-checkbox
+            slot="start"
+            [checked]="task.completed"
+            [aria-label]="'Marcar ' + task.title + ' como completada'"
+            (click)="$event.stopPropagation()"
+            (ionChange)="onToggleCompletion(task, $event)"
+          ></ion-checkbox>
+
+          <ion-label class="ion-text-wrap" [class.completed-text]="task.completed">
+            <h2>{{ task.title }}</h2>
+            <p class="task-desc">{{ task.description }}</p>
+            <div class="task-meta">
+              <ion-badge [color]="typeMap[task.type].color">
+                <ion-icon [name]="typeMap[task.type].icon"></ion-icon>
+                {{ typeMap[task.type].label }}
+              </ion-badge>
+            </div>
+          </ion-label>
+
+          <ion-button
+            slot="end"
+            fill="clear"
+            color="danger"
+            [aria-label]="'Eliminar ' + task.title"
+            (click)="confirmDelete(task, $event)"
+          >
+            <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+          </ion-button>
+        </ion-item>
+      }
+    </ion-list>
+  } @else {
+    <div class="empty-state ion-padding">
+      <ion-icon
+        [name]="statusFilter() === 'pending' ? 'checkmark-done-outline' : 'clipboard-outline'"
+        color="medium"
+      ></ion-icon>
+      <h2>
+        {{ statusFilter() === 'pending' ? 'No hay tareas pendientes' : 'No hay tareas completadas' }}
+      </h2>
+      <p>
+        {{
+          statusFilter() === 'pending'
+            ? '¡Excelente! Agrega una nueva tarea cuando lo necesites.'
+            : 'Marca una tarea pendiente como completada para verla aquí.'
+        }}
+      </p>
+      @if (statusFilter() === 'pending') {
+        <ion-button routerLink="/tabs/add" color="primary" class="ion-margin-top">
+          <ion-icon name="add-outline" slot="start"></ion-icon>
+          Agregar Tarea
+        </ion-button>
+      }
+    </div>
+  }
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button routerLink="/tabs/add" aria-label="Agregar tarea">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

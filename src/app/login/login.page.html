@@ -1,0 +1,93 @@
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="login-wrapper">
+    <div class="brand-header">
+      <div class="brand-icon">
+        <ion-icon name="checkmark-done-outline" color="primary"></ion-icon>
+      </div>
+      <h1>To-Do List</h1>
+      <p>Inicia sesión para gestionar tus tareas pendientes.</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+      <ion-card class="login-card">
+        <ion-card-content>
+          <!-- Correo electrónico -->
+          <div class="field-group">
+            <ion-input
+              type="email"
+              label="Correo electrónico"
+              label-placement="stacked"
+              fill="outline"
+              placeholder="usuario@correo.com"
+              autocomplete="email"
+              formControlName="email"
+              [clearInput]="true"
+            ></ion-input>
+            @if (loginForm.controls.email.touched && loginForm.controls.email.invalid) {
+              <ion-text color="danger" class="error-text">
+                @if (loginForm.controls.email.hasError('required')) {
+                  El correo electrónico es obligatorio.
+                } @else {
+                  Ingresa un correo electrónico válido.
+                }
+              </ion-text>
+            }
+          </div>
+
+          <!-- Contraseña -->
+          <div class="field-group">
+            <ion-input
+              [type]="showPassword() ? 'text' : 'password'"
+              label="Contraseña"
+              label-placement="stacked"
+              fill="outline"
+              placeholder="Mínimo 4 caracteres"
+              autocomplete="current-password"
+              formControlName="password"
+            >
+              <ion-button
+                fill="clear"
+                slot="end"
+                type="button"
+                aria-label="Mostrar u ocultar contraseña"
+                (click)="togglePasswordVisibility()"
+              >
+                <ion-icon
+                  slot="icon-only"
+                  [name]="showPassword() ? 'eye-off-outline' : 'eye-outline'"
+                ></ion-icon>
+              </ion-button>
+            </ion-input>
+            @if (loginForm.controls.password.touched && loginForm.controls.password.invalid) {
+              <ion-text color="danger" class="error-text">
+                @if (loginForm.controls.password.hasError('required')) {
+                  La contraseña es obligatoria.
+                } @else {
+                  La contraseña debe tener al menos 4 caracteres.
+                }
+              </ion-text>
+            }
+          </div>
+
+          @if (authError()) {
+            <ion-text color="danger" class="auth-error-banner">
+              <ion-icon name="alert-circle-outline"></ion-icon>
+              <span>{{ authError() }}</span>
+            </ion-text>
+          }
+
+          <ion-button type="submit" expand="block" color="primary" class="submit-btn">
+            <ion-icon name="log-in-outline" slot="start"></ion-icon>
+            Iniciar Sesión
+          </ion-button>
+
+          <div class="credentials-hint">
+            <ion-note>
+              Credenciales válidas: <strong>{{ demoCredentials.email }}</strong> / <strong>{{ demoCredentials.password }}</strong>
+            </ion-note>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </form>
+  </div>
+</ion-content>

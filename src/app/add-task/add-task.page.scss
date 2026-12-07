@@ -1,0 +1,44 @@
+.form-card {
+  margin: 0 0 16px;
+  border-radius: 14px;
+}
+
+.field-group {
+  margin-bottom: 18px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.error-text {
+  display: block;
+  font-size: 0.8rem;
+  margin-top: 6px;
+  padding-left: 4px;
+}
+
+.type-label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 10px;
+  color: var(--ion-text-color);
+}
+
+.type-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.type-btn {
+  margin: 0;
+  --padding-start: 6px;
+  --padding-end: 6px;
+  font-size: 0.82rem;
+}
+
+.form-actions {
+  margin-top: 8px;
+}

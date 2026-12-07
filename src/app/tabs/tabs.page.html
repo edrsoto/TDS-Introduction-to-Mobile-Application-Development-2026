@@ -1,0 +1,21 @@
+<ion-tabs>
+  <ion-tab-bar slot="bottom">
+    <ion-tab-button tab="home" href="/tabs/home">
+      <ion-icon aria-hidden="true" name="home-outline"></ion-icon>
+      <ion-label>Inicio</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="tasks" href="/tabs/tasks">
+      <ion-icon aria-hidden="true" name="list-outline"></ion-icon>
+      <ion-label>Tareas</ion-label>
+      @if (taskService.pendingCount() > 0) {
+        <ion-badge color="primary">{{ taskService.pendingCount() }}</ion-badge>
+      }
+    </ion-tab-button>
+
+    <ion-tab-button tab="add" href="/tabs/add">
+      <ion-icon aria-hidden="true" name="add-circle-outline"></ion-icon>
+      <ion-label>Agregar</ion-label>
+    </ion-tab-button>
+  </ion-tab-bar>
+</ion-tabs>

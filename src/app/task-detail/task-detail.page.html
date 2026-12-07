@@ -1,0 +1,79 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button [text]="backButtonText" defaultHref="/tabs/tasks"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalles de Tarea</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  @if (task(); as currentTask) {
+    <ion-card class="detail-card">
+      <ion-card-header>
+        <div class="badges-row">
+          <ion-badge [color]="typeMap[currentTask.type].color" class="meta-badge">
+            <ion-icon [name]="typeMap[currentTask.type].icon"></ion-icon>
+            {{ typeMap[currentTask.type].label }}
+          </ion-badge>
+          <ion-badge [color]="currentTask.completed ? 'success' : 'warning'" class="meta-badge">
+            <ion-icon
+              [name]="currentTask.completed ? 'checkmark-circle-outline' : 'time-outline'"
+            ></ion-icon>
+            {{ currentTask.completed ? 'Completada' : 'Pendiente' }}
+          </ion-badge>
+        </div>
+
+        <ion-card-title class="task-title">{{ currentTask.title }}</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <div class="section-label">Descripción</div>
+        <p class="task-description">{{ currentTask.description }}</p>
+
+        <div class="section-label ion-margin-top">Estado</div>
+        <p class="task-status-text">
+          {{
+            currentTask.completed
+              ? 'Esta tarea ya ha sido completada.'
+              : 'Esta tarea aún está pendiente por realizar.'
+          }}
+        </p>
+      </ion-card-content>
+    </ion-card>
+
+    <div class="detail-actions">
+      <ion-button
+        expand="block"
+        [color]="currentTask.completed ? 'warning' : 'success'"
+        (click)="toggleCompletion()"
+      >
+        <ion-icon
+          [name]="currentTask.completed ? 'refresh-outline' : 'checkmark-done-outline'"
+          slot="start"
+        ></ion-icon>
+        {{ currentTask.completed ? 'Marcar como Pendiente' : 'Marcar como Completada' }}
+      </ion-button>
+
+      <ion-button
+        expand="block"
+        fill="outline"
+        color="danger"
+        class="ion-margin-top"
+        (click)="confirmDelete()"
+      >
+        <ion-icon name="trash-outline" slot="start"></ion-icon>
+        Eliminar Tarea
+      </ion-button>
+    </div>
+  } @else {
+    <div class="not-found">
+      <ion-icon name="alert-circle-outline" color="medium"></ion-icon>
+      <h2>Tarea no encontrada</h2>
+      <p>Es posible que esta tarea haya sido eliminada.</p>
+      <ion-button routerLink="/tabs/tasks" color="primary" class="ion-margin-top">
+        Volver a la lista
+      </ion-button>
+    </div>
+  }
+</ion-content>
